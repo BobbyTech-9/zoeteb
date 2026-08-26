@@ -1,0 +1,37 @@
+# ZOETEB backend dependencies.
+# Pinned to major.minor ranges rather than exact versions — exact patch
+# versions weren't verifiable from this environment (no network access
+# during development). Run `pip list --outdated` after install and bump
+# as needed; nothing here is expected to have breaking API changes within
+# these ranges as of early-to-mid 2026.
+
+# Core framework
+Django>=5.0,<5.2
+djangorestframework>=3.15,<3.16
+
+# Auth
+djangorestframework-simplejwt>=5.3,<5.4
+
+# CORS (frontend on a different origin/port)
+django-cors-headers>=4.3,<4.5
+
+# Filtering (used by every ViewSet's filterset_class)
+django-filter>=24.2,<24.3
+
+# Postgres driver
+psycopg2-binary>=2.9,<3.0
+
+# Parses Render/Heroku-style DATABASE_URL into Django's DATABASES format
+dj-database-url>=2.2,<2.3
+
+# Image handling for ImageField (Service.cover_image, Project images, etc.)
+Pillow>=10.3,<11.0
+
+# Loads backend/.env automatically — see config/settings.py
+python-dotenv>=1.0,<1.1
+
+# Production WSGI server
+gunicorn>=22.0,<23.0
+
+# Static file serving in production without a separate web server config
+whitenoise>=6.6,<6.7

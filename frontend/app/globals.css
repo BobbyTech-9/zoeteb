@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-bg text-text font-body antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display;
+  }
+
+  /* Visible keyboard focus everywhere — quality floor, not optional. */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-signal;
+  }
+
+  ::selection {
+    background-color: theme("colors.signal.DEFAULT");
+    color: theme("colors.bg");
+  }
+}
+
+@layer utilities {
+  .bg-grid {
+    background-image: theme("backgroundImage.grid-pattern");
+    background-size: theme("backgroundSize.grid");
+  }
+
+  /* Respect reduced-motion preference — applies to any element using
+     the pulse/signal animations defined in the Tailwind config or in
+     component-level SVG <animate> tags. */
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}

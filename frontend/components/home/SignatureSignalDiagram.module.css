@@ -1,0 +1,20 @@
+/*
+ * Dash pattern is "6 14" (period 20). Animating stroke-dashoffset by
+ * exactly -40 (two full periods) means the pattern lines up identically
+ * at the end of the animation as at the start, so the loop is seamless
+ * with no visible jump/reset — rather than picking an arbitrary offset
+ * and hoping it looks continuous.
+ */
+@keyframes dashFlow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+
+.flowingSignal {
+  stroke-dasharray: 6 14;
+  animation: dashFlow 1.6s linear infinite;
+}
